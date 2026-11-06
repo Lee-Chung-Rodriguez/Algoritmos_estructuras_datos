@@ -6,7 +6,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-
 public class ListaDoble<T> implements Lista<T> {
 
     private NodoDoble<T> cabeza;

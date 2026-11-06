@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import modelo.Cita;
 
-public class AgendaDia {
+public class AgendaDia implements Comparable<AgendaDia> {
 
     private final LocalDate fecha;
     private final Cita[][] matriz;
@@ -64,6 +64,11 @@ public class AgendaDia {
             }
         }
         return resultado;
+    }
+
+    @Override
+    public int compareTo(AgendaDia otra) {
+        return fecha.compareTo(otra.fecha);
     }
 
     private int validarVeterinario(int vet) {

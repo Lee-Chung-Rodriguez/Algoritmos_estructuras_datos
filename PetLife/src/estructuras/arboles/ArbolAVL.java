@@ -2,7 +2,6 @@ package estructuras.arboles;
 
 import estructuras.nodos.NodoArbol;
 
-
 public class ArbolAVL<T extends Comparable<T>> extends ABB<T> {
 
     @Override
@@ -52,14 +51,14 @@ public class ArbolAVL<T extends Comparable<T>> extends ABB<T> {
         actualizarAltura(nodo);
         int balance = factorBalance(nodo);
 
-        if (balance > 1) {                                   
-            if (factorBalance(nodo.getIzquierdo()) < 0) {   
+        if (balance > 1) {
+            if (factorBalance(nodo.getIzquierdo()) < 0) {
                 nodo.setIzquierdo(rotarIzquierda(nodo.getIzquierdo()));
             }
             return rotarDerecha(nodo);
         }
-        if (balance < -1) {                                  
-            if (factorBalance(nodo.getDerecho()) > 0) {      
+        if (balance < -1) {
+            if (factorBalance(nodo.getDerecho()) > 0) {
                 nodo.setDerecho(rotarDerecha(nodo.getDerecho()));
             }
             return rotarIzquierda(nodo);

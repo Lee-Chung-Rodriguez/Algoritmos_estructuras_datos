@@ -3,7 +3,6 @@ package estructuras.arboles;
 import estructuras.nodos.NodoArbol;
 import java.util.function.Consumer;
 
-
 public class ArbolBinario<T> {
 
     protected NodoArbol<T> raiz;
@@ -33,7 +32,6 @@ public class ArbolBinario<T> {
         }
         return 1 + contarNodos(nodo.getIzquierdo()) + contarNodos(nodo.getDerecho());
     }
-
 
     public void preorden(Consumer<T> accion) {
         preorden(raiz, accion);

@@ -1,6 +1,5 @@
 package estructuras.lineales;
 
-
 public interface Cola<T> {
 
     void enqueue(T dato);

@@ -3,7 +3,6 @@ package estructuras.lineales;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-
 public class ColaArreglo<T> implements Cola<T> {
 
     private final T[] datos;

@@ -1,5 +1,6 @@
 package servicio;
 
+import estructuras.arboles.ArbolAVL;
 import estructuras.lineales.ListaEnlazadaSimple;
 import excepciones.EntidadDuplicadaException;
 import excepciones.NoEncontradoException;
@@ -9,6 +10,7 @@ import modelo.Dueno;
 public class GestorDuenos {
 
     private final ListaEnlazadaSimple<Dueno> duenos = new ListaEnlazadaSimple<>();
+    private final ArbolAVL<EntradaDni> indicePorDni = new ArbolAVL<>();
     private int contadorCodigo;
 
     public void registrar(Dueno dueno) throws EntidadDuplicadaException {
@@ -23,15 +25,15 @@ public class GestorDuenos {
             }
         }
         duenos.insertarOrdenado(dueno);
+        indicePorDni.insertar(new EntradaDni(dueno.getDni(), dueno));
     }
 
     public Dueno buscarPorDni(String dni) {
-        for (Dueno d : duenos) {
-            if (d.getDni().equals(dni)) {
-                return d;
-            }
+        if (dni == null) {
+            return null;
         }
-        return null;
+        EntradaDni entrada = indicePorDni.buscar(new EntradaDni(dni, null));
+        return entrada == null ? null : entrada.dueno;
     }
 
     public Dueno obtenerPorDni(String dni) throws NoEncontradoException {
@@ -59,6 +61,7 @@ public class GestorDuenos {
             throw new IllegalStateException(
                     "El dueño tiene mascotas registradas; elimínelas primero");
         }
+        indicePorDni.eliminar(new EntradaDni(dueno.getDni(), dueno));
         return duenos.eliminar(dueno);
     }
 
@@ -67,24 +70,11 @@ public class GestorDuenos {
     }
 
     public ListaEnlazadaSimple<Dueno> listarOrdenadosPorApellido() {
-        Dueno[] arreglo = new Dueno[duenos.tamanio()];
-        int n = 0;
-        for (Dueno d : duenos) {
-            arreglo[n++] = d;
-        }
-        for (int i = 1; i < n; i++) {
-            Dueno actual = arreglo[i];
-            int j = i - 1;
-            while (j >= 0 && compararPorApellido(arreglo[j], actual) > 0) {
-                arreglo[j + 1] = arreglo[j];
-                j--;
-            }
-            arreglo[j + 1] = actual;
-        }
         ListaEnlazadaSimple<Dueno> resultado = new ListaEnlazadaSimple<>();
-        for (Dueno d : arreglo) {
+        for (Dueno d : duenos) {
             resultado.insertarFinal(d);
         }
+        resultado.ordenar(this::compararPorApellido);
         return resultado;
     }
 
@@ -99,5 +89,22 @@ public class GestorDuenos {
 
     public String generarCodigo() {
         return String.format("C-%03d", ++contadorCodigo);
+    }
+
+    /** Clave de búsqueda del índice AVL: se compara únicamente por DNI. */
+    private static final class EntradaDni implements Comparable<EntradaDni> {
+
+        private final String dni;
+        private final Dueno dueno;
+
+        private EntradaDni(String dni, Dueno dueno) {
+            this.dni = dni;
+            this.dueno = dueno;
+        }
+
+        @Override
+        public int compareTo(EntradaDni otra) {
+            return dni.compareTo(otra.dni);
+        }
     }
 }

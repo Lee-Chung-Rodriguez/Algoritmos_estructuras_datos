@@ -1,9 +1,10 @@
 package estructuras.lineales;
 
+import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-public class ColaArreglo<T> implements Cola<T> {
+public class ColaArreglo<T> implements Cola<T>, Iterable<T> {
 
     private final T[] datos;
     private int frente = 0;
@@ -57,5 +58,26 @@ public class ColaArreglo<T> implements Cola<T> {
     @Override
     public int tamanio() {
         return cantidad;
+    }
+
+    /** Recorre los elementos del frente al fin sin modificar la cola. */
+    @Override
+    public Iterator<T> iterator() {
+        return new Iterator<>() {
+            private int recorridos = 0;
+
+            @Override
+            public boolean hasNext() {
+                return recorridos < cantidad;
+            }
+
+            @Override
+            public T next() {
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return datos[(frente + recorridos++) % datos.length];
+            }
+        };
     }
 }

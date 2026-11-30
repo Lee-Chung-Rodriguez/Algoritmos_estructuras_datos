@@ -67,6 +67,30 @@ public class GestorMascotas {
         return resultado;
     }
 
+    public ListaEnlazadaSimple<Mascota> recorridoPreorden() {
+        ListaEnlazadaSimple<Mascota> resultado = new ListaEnlazadaSimple<>();
+        indice.preorden(resultado::insertarFinal);
+        return resultado;
+    }
+
+    public ListaEnlazadaSimple<Mascota> recorridoPostorden() {
+        ListaEnlazadaSimple<Mascota> resultado = new ListaEnlazadaSimple<>();
+        indice.postorden(resultado::insertarFinal);
+        return resultado;
+    }
+
+    public int alturaIndice() {
+        return indice.altura();
+    }
+
+    public Mascota primeraPorCodigo() {
+        return indice.estaVacio() ? null : indice.minimo();
+    }
+
+    public Mascota ultimaPorCodigo() {
+        return indice.estaVacio() ? null : indice.maximo();
+    }
+
     public int cantidad() {
         return indice.contarNodos();
     }

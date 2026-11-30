@@ -86,4 +86,25 @@ public class AgendaDia implements Comparable<AgendaDia> {
         }
         return franja;
     }
+
+    public int cantidadVeterinarios() {
+        return matriz.length;
+    }
+
+    public int cantidadFranjas() {
+        return matriz[0].length;
+    }
+
+    public LocalTime horaDeFranja(int franja) {
+        return horaInicio.plusMinutes((long) franja * minutosPorFranja);
+    }
+
+    /** Copia de la matriz de citas [veterinario][franja] (las celdas libres son null). */
+    public Cita[][] copiaMatriz() {
+        Cita[][] copia = new Cita[matriz.length][];
+        for (int i = 0; i < matriz.length; i++) {
+            copia[i] = estructuras.estaticas.OperacionesArreglo.copiar(matriz[i], matriz[i].length);
+        }
+        return copia;
+    }
 }

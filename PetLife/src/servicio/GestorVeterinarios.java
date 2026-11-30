@@ -3,7 +3,7 @@ package servicio;
 import estructuras.lineales.ListaCircular;
 import excepciones.EntidadDuplicadaException;
 import excepciones.NoEncontradoException;
-import java.util.Arrays;
+import estructuras.estaticas.OperacionesArreglo;
 import java.util.Objects;
 import modelo.Veterinario;
 
@@ -68,7 +68,7 @@ public class GestorVeterinarios {
     }
 
     public Veterinario[] listar() {
-        return Arrays.copyOf(lista, cantidad);
+        return OperacionesArreglo.copiar(lista, cantidad);
     }
 
     public int cantidad() {

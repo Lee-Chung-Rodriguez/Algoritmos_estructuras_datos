@@ -1,5 +1,6 @@
 package servicio;
 
+import estructuras.lineales.ColaArreglo;
 import estructuras.lineales.ColaPrioridad;
 import estructuras.lineales.ListaEnlazadaSimple;
 import java.time.LocalDate;
@@ -11,7 +12,10 @@ import modelo.Turno;
 
 public class GestorFilaEspera {
 
+    public static final int CAPACIDAD_RECIENTES = 5;
+
     private final ColaPrioridad<Turno> fila = new ColaPrioridad<>();
+    private final ColaArreglo<Turno> recientes = new ColaArreglo<>(CAPACIDAD_RECIENTES);
     private int contadorTurnos;
 
     public Turno registrarLlegada(Mascota mascota, Prioridad prioridad, String motivo) {
@@ -45,7 +49,20 @@ public class GestorFilaEspera {
         if (turno.getCita() != null) {
             turno.getCita().marcarAtendida();
         }
+        if (recientes.estaLlena()) {
+            recientes.dequeue();
+        }
+        recientes.enqueue(turno);
         return turno;
+    }
+
+    /** Últimos turnos atendidos (máximo 5), del más antiguo al más reciente. */
+    public ListaEnlazadaSimple<Turno> ultimosAtendidos() {
+        ListaEnlazadaSimple<Turno> resultado = new ListaEnlazadaSimple<>();
+        for (Turno t : recientes) {
+            resultado.insertarFinal(t);
+        }
+        return resultado;
     }
 
     public Turno verSiguiente() {

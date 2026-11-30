@@ -1,6 +1,7 @@
 package estructuras.lineales;
 
 import estructuras.nodos.Nodo;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
@@ -100,17 +101,22 @@ public class ListaEnlazadaSimple<T extends Comparable<T>> implements Lista<T> {
     }
 
     public void ordenar() {
+        ordenar(Comparator.<T>naturalOrder());
+    }
+
+    /** Ordenamiento por inserción (estable) con el criterio indicado. */
+    public void ordenar(Comparator<? super T> criterio) {
         Nodo<T> ordenada = null;
         Nodo<T> actual = cabeza;
         while (actual != null) {
             Nodo<T> siguiente = actual.getSiguiente();
-            if (ordenada == null || actual.getDato().compareTo(ordenada.getDato()) < 0) {
+            if (ordenada == null || criterio.compare(actual.getDato(), ordenada.getDato()) < 0) {
                 actual.setSiguiente(ordenada);
                 ordenada = actual;
             } else {
                 Nodo<T> p = ordenada;
                 while (p.getSiguiente() != null
-                        && p.getSiguiente().getDato().compareTo(actual.getDato()) <= 0) {
+                        && criterio.compare(p.getSiguiente().getDato(), actual.getDato()) <= 0) {
                     p = p.getSiguiente();
                 }
                 actual.setSiguiente(p.getSiguiente());

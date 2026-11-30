@@ -86,6 +86,19 @@ public class GestorCitas {
         return resultado;
     }
 
+    public AgendaDia agendaDe(LocalDate fecha) {
+        return buscarAgenda(fecha);
+    }
+
+    /** Citas activas del veterinario en la fecha, ordenadas por hora (orden natural de la agenda). */
+    public Cita[] citasDeVeterinarioEnFecha(Veterinario veterinario, LocalDate fecha) {
+        AgendaDia agenda = buscarAgenda(fecha);
+        if (agenda == null) {
+            return new Cita[0];
+        }
+        return agenda.citasDeVeterinario(indiceDe(veterinario));
+    }
+
     public ListaEnlazadaSimple<Cita> ultimasCitas(int cantidad) {
         ListaEnlazadaSimple<Cita> resultado = new ListaEnlazadaSimple<>();
         int[] agregadas = {0};
